@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usman Ghani — Senior SEO Content Writer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   RESET & CSS VARIABLES
+═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #080B14;
+  color: #E2E8F0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background 0.8s ease, color 0.8s ease;
+}
+img { display: block; }
+a { text-decoration: none; color: inherit; }
+h1,h2,h3,h4 { font-family: 'Poppins', sans-serif; }
+
+/* ── Theme Variables ──────────────────────── */
+:root {
+  /* Page themes — swapped by JS on scroll */
+  --page-bg:       #080B14;
+  --page-surface:  #0F1623;
+  --page-card:     #161D2E;
+  --page-border:   rgba(255,255,255,0.07);
+  --page-text:     #E2E8F0;
+  --page-muted:    #7D8FA8;
+  --page-heading:  #F0F4FF;
+
+  /* Accent system */
+  --indigo:        #6366F1;
+  --indigo-dim:    rgba(99,102,241,0.12);
+  --indigo-border: rgba(99,102,241,0.3);
+  --cyan:          #06B6D4;
+  --cyan-dim:      rgba(6,182,212,0.1);
+  --amber:         #F59E0B;
+  --amber-dim:     rgba(245,158,11,0.1);
+  --emerald:       #10B981;
+  --emerald-dim:   rgba(16,185,129,0.1);
+  --rose:          #F43F5E;
+  --rose-dim:      rgba(244,63,94,0.1);
+
+  /* Project theme accents — switched per project card */
+  --proj-accent:   #6366F1;
+  --proj-dim:      rgba(99,102,241,0.12);
+
+  /* Shadows */
+  --sh-sm:  0 1px 3px rgba(0,0,0,0.4);
+  --sh-md:  0 4px 16px rgba(0,0,0,0.5);
+  --sh-lg:  0 12px 40px rgba(0,0,0,0.6);
+  --sh-xl:  0 24px 64px rgba(0,0,0,0.7);
+  --glow-indigo: 0 0 30px rgba(99,102,241,0.25);
+  --glow-cyan:   0 0 30px rgba(6,182,212,0.2);
+
+  --r:    16px;
+  --r-sm: 10px;
+  --r-xs: 6px;
+}
+
+/* ── Scroll-driven theme zones ────────────────
+   JS adds data-theme to <body> based on scroll  */
+body[data-theme="midnight"] { --page-bg:#080B14; --page-surface:#0F1623; --page-card:#161D2E; --page-heading:#F0F4FF; --page-text:#E2E8F0; --page-muted:#7D8FA8; }
+body[data-theme="indigo"]   { --page-bg:#07072E; --page-surface:#0D0D3D; --page-card:#131352; --page-heading:#EEF0FF; --page-text:#D4D8FF; --page-muted:#8891C0; }
+body[data-theme="teal"]     { --page-bg:#061A1A; --page-surface:#0A2828; --page-card:#0F3535; --page-heading:#ECFEFF; --page-text:#CFFAFE; --page-muted:#5EEAD4; }
+body[data-theme="amber"]    { --page-bg:#110E00; --page-surface:#1A1500; --page-card:#231D00; --page-heading:#FFFBEB; --page-text:#FEF3C7; --page-muted:#B45309; }
+body[data-theme="light"]    { --page-bg:#F8FAFF; --page-surface:#FFFFFF; --page-card:#F1F5FF; --page-border:rgba(0,0,0,0.08); --page-heading:#0F1623; --page-text:#1E293B; --page-muted:#64748B; }
+
+/* ── Scroll Progress ─────────────────────── */
+#scroll-bar {
+  position: fixed; top: 0; left: 0; height: 2px; z-index: 9999;
+  background: linear-gradient(90deg, var(--indigo), var(--cyan), var(--amber));
+  width: 0%; transition: width 0.08s linear;
+  box-shadow: 0 0 8px rgba(99,102,241,0.6);
+}
+
+/* cursor removed */
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 64px; padding: 0 3rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(8,11,20,0); border-bottom: 1px solid transparent;
+  transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+}
+.nav.scrolled {
+  background: rgba(8,11,20,0.88);
+  border-color: rgba(255,255,255,0.06);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.nav-logo { font-family:'Poppins',sans-serif; font-size:17px; font-weight:700; color:#F0F4FF; letter-spacing:-0.01em; }
+.nav-logo span { color: var(--indigo); }
+.nav-links { display:flex; gap:2rem; list-style:none; }
+.nav-links a {
+  font-size:13px; font-weight:500; color:#7D8FA8;
+  transition: color 0.2s; position: relative; padding-bottom: 2px;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:-2px; left:0; width:0; height:1.5px;
+  background: var(--indigo); border-radius:2px; transition: width 0.25s ease;
+}
+.nav-links a:hover, .nav-links a.active { color:#F0F4FF; }
+.nav-links a.active::after, .nav-links a:hover::after { width:100%; }
+.nav-cta {
+  font-size:13px; font-weight:600; padding:8px 20px;
+  background: var(--indigo); color:#fff; border-radius:50px;
+  border:1.5px solid var(--indigo);
+  transition: all 0.2s; letter-spacing:0.01em;
+}
+.nav-cta:hover { background:transparent; color:var(--indigo); }
+.nav-menu-btn { display:none; flex-direction:column; gap:5px; cursor:pointer; padding:4px; }
+.nav-menu-btn span { width:22px; height:2px; background:#7D8FA8; border-radius:2px; transition: all 0.3s; }
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 55% 45%;
+  position: relative; overflow: hidden;
+  background: #080B14;
+}
+
+/* Animated dot-grid background */
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle, rgba(99,102,241,0.18) 1px, transparent 1px);
+  background-size: 36px 36px;
+  animation: gridFloat 20s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes gridFloat {
+  0%,100%{ background-position: 0 0; }
+  50%{ background-position: 18px 18px; }
+}
+
+.hero-glow-1 {
+  position:absolute; top:-200px; left:-200px; width:700px; height:700px;
+  border-radius:50%; pointer-events:none;
+  background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 60%);
+  animation: glowDrift1 12s ease-in-out infinite;
+}
+.hero-glow-2 {
+  position:absolute; bottom:-150px; right:30%; width:500px; height:500px;
+  border-radius:50%; pointer-events:none;
+  background: radial-gradient(circle, rgba(6,182,212,0.08) 0%, transparent 60%);
+  animation: glowDrift2 15s ease-in-out infinite;
+}
+@keyframes glowDrift1 { 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(60px,40px); } }
+@keyframes glowDrift2 { 0%,100%{ transform:translate(0,0); } 50%{ transform:translate(-40px,-60px); } }
+
+.hero-left {
+  padding: 10rem 3rem 5rem 5rem;
+  position:relative; z-index:2;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.hero-tag {
+  display:inline-flex; align-items:center; gap:8px;
+  font-size:11px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
+  color:#A5B4FC; padding:5px 14px; border-radius:50px;
+  background:rgba(99,102,241,0.12); border:1px solid rgba(99,102,241,0.3);
+  margin-bottom:1.75rem; width:fit-content;
+  animation: fadeSlideDown 0.8s ease 0.2s both;
+}
+.hero-dot { width:6px; height:6px; border-radius:50%; background:#4ADE80; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+/* Gradient headline */
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:58px; font-weight:800; line-height:1.1;
+  margin-bottom:1.5rem;
+  animation: fadeSlideDown 0.8s ease 0.4s both;
+}
+.hero h1 .grad {
+  background: linear-gradient(135deg, #A5B4FC 0%, #67E8F9 50%, #FDE68A 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  background-size:200% 200%;
+  animation: gradShift 6s ease infinite;
+}
+@keyframes gradShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+.hero h1 .plain { color:#F0F4FF; }
+
+/* Typewriter subtitle */
+.hero-sub-wrap { margin-bottom:2.5rem; animation: fadeSlideDown 0.8s ease 0.6s both; }
+.hero-sub-static { font-size:16px; color:#4B5E78; margin-bottom:4px; }
+.hero-sub-dynamic {
+  font-size:17px; font-weight:500; color:#94A3B8;
+  min-height:28px; display:flex; align-items:center; gap:8px;
+}
+.typewriter-text { color:#E2E8F0; }
+.typewriter-cursor {
+  width:2px; height:18px; background:var(--indigo);
+  border-radius:1px; animation:blink 1.1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+.hero-actions { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:2.5rem; animation: fadeSlideDown 0.8s ease 0.8s both; }
+.btn-primary {
+  font-size:14px; font-weight:600; padding:13px 30px; border-radius:50px;
+  background:var(--indigo); color:#fff; border:1.5px solid var(--indigo);
+  transition:all 0.25s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-primary:hover { background:#4F46E5; border-color:#4F46E5; transform:translateY(-2px); box-shadow:0 8px 24px rgba(99,102,241,0.4); }
+.btn-ghost {
+  font-size:14px; font-weight:600; padding:13px 30px; border-radius:50px;
+  background:transparent; color:#94A3B8; border:1.5px solid rgba(255,255,255,0.15);
+  transition:all 0.25s; display:inline-flex; align-items:center; gap:8px;
+}
+.btn-ghost:hover { border-color:rgba(255,255,255,0.4); color:#F0F4FF; transform:translateY(-2px); }
+
+.hero-badges { display:flex; flex-wrap:wrap; gap:8px; animation: fadeSlideDown 0.8s ease 1s both; }
+.hbadge {
+  font-size:11px; font-weight:500; padding:5px 13px; border-radius:50px;
+  background:rgba(255,255,255,0.05); color:#7D8FA8; border:1px solid rgba(255,255,255,0.09);
+  transition: all 0.2s;
+}
+.hbadge:hover { background:rgba(99,102,241,0.1); border-color:rgba(99,102,241,0.3); color:#A5B4FC; }
+
+/* Hero right — animated metric cards */
+.hero-right {
+  position:relative; display:flex; align-items:center; justify-content:center; padding:3rem;
+  background: linear-gradient(160deg, rgba(15,22,35,0.6) 0%, rgba(8,11,20,0.3) 100%);
+}
+.hero-right-img {
+  position:absolute; inset:0; z-index:0;
+  background:url('https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=900&q=80&fit=crop') center/cover;
+  opacity:0.08;
+}
+.hc-stack { position:relative; z-index:1; display:flex; flex-direction:column; gap:14px; width:100%; max-width:300px; }
+.hc {
+  background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);
+  border-radius:var(--r); padding:1.15rem 1.4rem;
+  backdrop-filter:blur(16px);
+  transition:transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  animation: cardFloat 0s ease both;
+}
+.hc:nth-child(1){ animation: cardIn 0.7s ease 1s both; }
+.hc:nth-child(2){ animation: cardIn 0.7s ease 1.15s both; }
+.hc:nth-child(3){ animation: cardIn 0.7s ease 1.3s both; }
+@keyframes cardIn { from{opacity:0;transform:translateX(30px)} to{opacity:1;transform:translateX(0)} }
+.hc:hover { transform:translateX(-8px) scale(1.02); border-color:rgba(99,102,241,0.35); box-shadow:0 8px 24px rgba(0,0,0,0.5); }
+.hc-label { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--indigo); margin-bottom:5px; }
+.hc-val { font-family:'Poppins',sans-serif; font-size:17px; font-weight:700; color:#F0F4FF; line-height:1.2; }
+.hc-sub { font-size:11.5px; color:#4B5E78; margin-top:3px; }
+.hc-bar { height:3px; border-radius:3px; margin-top:10px; background:rgba(255,255,255,0.06); overflow:hidden; }
+.hc-bar-fill { height:100%; border-radius:3px; background:linear-gradient(90deg,var(--indigo),var(--cyan)); width:0%; transition:width 1.5s ease 1.5s; }
+
+@keyframes fadeSlideDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+
+/* ═══════════════════════════════════════════
+   PROOF STRIP
+═══════════════════════════════════════════ */
+.proof-strip {
+  background:linear-gradient(90deg,var(--indigo),#4F46E5);
+  padding:1.75rem 3rem;
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:2.5rem;
+  position:relative; overflow:hidden;
+}
+.proof-strip::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.04) 50%,transparent 100%);
+  animation: shimmer 3s ease infinite;
+}
+@keyframes shimmer { 0%{transform:translateX(-100%)} 100%{transform:translateX(100%)} }
+.proof-item { text-align:center; position:relative; z-index:1; }
+.proof-num { font-family:'Poppins',sans-serif; font-size:28px; font-weight:700; color:#fff; line-height:1; }
+.proof-label { font-size:11.5px; color:rgba(255,255,255,0.7); margin-top:4px; font-weight:500; }
+.proof-div { width:1px; height:36px; background:rgba(255,255,255,0.2); }
+
+/* ═══════════════════════════════════════════
+   SECTION SYSTEM
+═══════════════════════════════════════════ */
+.sec {
+  padding:6rem 3rem;
+  background:var(--page-bg);
+  border-bottom:1px solid var(--page-border);
+  transition:background 0.8s ease;
+}
+.sec-inner { max-width:1040px; margin:0 auto; }
+.sec-eyebrow {
+  font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;
+  color:var(--indigo); margin-bottom:0.6rem; display:flex; align-items:center; gap:8px;
+}
+.sec-eyebrow::before { content:''; width:24px; height:1.5px; background:var(--indigo); border-radius:2px; }
+.sec h2 {
+  font-size:34px; font-weight:700; color:var(--page-heading);
+  line-height:1.2; margin-bottom:0.75rem;
+}
+.sec-desc { font-size:16px; color:var(--page-muted); line-height:1.8; max-width:580px; margin-bottom:3rem; }
+
+/* Wave dividers between sections */
+.wave-divider { display:block; width:100%; height:60px; overflow:hidden; line-height:0; }
+.wave-divider svg { display:block; width:100%; height:100%; }
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+.about-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:5rem; align-items:center; }
+.about-img-wrap { position:relative; }
+.about-img-frame {
+  border-radius:var(--r); overflow:hidden; aspect-ratio:4/5;
+  box-shadow:var(--sh-xl);
+  border:1px solid rgba(255,255,255,0.06);
+}
+.about-img-frame img { width:100%; height:100%; object-fit:cover; filter:brightness(0.9) saturate(0.9); }
+.about-badge {
+  position:absolute; bottom:-14px; right:-14px;
+  background:linear-gradient(135deg,var(--indigo),#4F46E5);
+  color:#fff; padding:1rem 1.4rem; border-radius:var(--r-sm);
+  box-shadow:0 8px 24px rgba(99,102,241,0.45); text-align:center;
+}
+.about-badge .bn { font-family:'Poppins',sans-serif; font-size:24px; font-weight:700; line-height:1; }
+.about-badge .bt { font-size:11px; opacity:0.85; margin-top:2px; font-weight:500; }
+.about-text { }
+.about-quote {
+  margin:1.5rem 0;
+  padding:1.2rem 1.5rem;
+  background:var(--indigo-dim);
+  border-left:3px solid var(--indigo);
+  border-radius:0 var(--r-sm) var(--r-sm) 0;
+  position:relative; overflow:hidden;
+}
+.about-quote::after {
+  content:'"'; position:absolute; top:-10px; right:12px;
+  font-family:'Playfair Display',serif; font-size:80px; color:rgba(99,102,241,0.1);
+  line-height:1; pointer-events:none;
+}
+.about-quote p { font-size:15px; color:#A5B4FC; line-height:1.8; font-style:italic; font-weight:500; }
+.skill-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:1.5rem; }
+.skill-pill {
+  font-size:12.5px; padding:6px 14px; border-radius:50px;
+  background:var(--page-card); border:1px solid var(--page-border); color:var(--page-muted);
+  font-weight:500; transition:all 0.2s; cursor:default;
+}
+.skill-pill:hover { background:var(--indigo-dim); border-color:var(--indigo-border); color:#A5B4FC; transform:translateY(-1px); }
+
+/* ═══════════════════════════════════════════
+   PHILOSOPHY
+═══════════════════════════════════════════ */
+.phil-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; }
+.phil-card {
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); padding:1.75rem;
+  position:relative; overflow:hidden;
+  transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  cursor:default;
+}
+/* Unique top accent per card */
+.phil-card:nth-child(1)::before { background:linear-gradient(90deg,var(--indigo),#818CF8); }
+.phil-card:nth-child(2)::before { background:linear-gradient(90deg,var(--cyan),#38BDF8); }
+.phil-card:nth-child(3)::before { background:linear-gradient(90deg,var(--amber),#FCD34D); }
+.phil-card:nth-child(4)::before { background:linear-gradient(90deg,var(--emerald),#34D399); }
+.phil-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; }
+
+/* Hover torch effect */
+.phil-card::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse at 10% 10%, rgba(99,102,241,0.1), transparent 60%);
+  opacity:0; transition:opacity 0.3s;
+}
+.phil-card:hover { transform:translateY(-5px) rotate(-0.5deg); border-color:rgba(99,102,241,0.35); box-shadow:var(--glow-indigo); }
+.phil-card:hover::after { opacity:1; }
+
+.phil-num { font-family:'Poppins',sans-serif; font-size:40px; font-weight:700; color:rgba(99,102,241,0.14); line-height:1; margin-bottom:0.75rem; transition:color 0.3s; }
+.phil-card:hover .phil-num { color:rgba(99,102,241,0.3); }
+.phil-card h3 { font-size:15px; font-weight:600; color:var(--page-heading); margin-bottom:8px; }
+.phil-card p { font-size:13px; color:var(--page-muted); line-height:1.72; }
+
+/* ═══════════════════════════════════════════
+   RESULTS & IMPACT — FULL REDESIGN
+═══════════════════════════════════════════ */
+.results-section {
+  background: var(--page-bg);
+  padding:6rem 3rem;
+  border-bottom:1px solid var(--page-border);
+  position:relative; overflow:hidden;
+}
+/* Diagonal stripe background */
+.results-section::before {
+  content:''; position:absolute; inset:0;
+  background:repeating-linear-gradient(
+    -45deg,
+    transparent, transparent 40px,
+    rgba(99,102,241,0.015) 40px, rgba(99,102,241,0.015) 41px
+  );
+  pointer-events:none;
+}
+/* Top gradient border */
+.results-section::after {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+  background:linear-gradient(90deg, transparent, var(--indigo), var(--cyan), transparent);
+}
+.results-inner { max-width:1040px; margin:0 auto; position:relative; z-index:1; }
+
+/* Animated counter cards */
+.results-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; margin-bottom:3rem; }
+.stat-card {
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); padding:2rem 1.5rem; text-align:center;
+  position:relative; overflow:hidden;
+  transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+  cursor:default;
+}
+.stat-card::before {
+  content:''; position:absolute; bottom:0; left:0; right:0; height:3px;
+  background:linear-gradient(90deg,var(--indigo),var(--cyan));
+}
+/* Radial shimmer on hover */
+.stat-card::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 0%, rgba(99,102,241,0.12), transparent 60%);
+  opacity:0; transition:opacity 0.3s;
+}
+.stat-card:hover { transform:translateY(-6px); border-color:rgba(99,102,241,0.4); box-shadow:var(--glow-indigo); }
+.stat-card:hover::after { opacity:1; }
+
+/* SVG ring progress */
+.stat-ring-wrap { position:relative; width:80px; height:80px; margin:0 auto 1rem; }
+.stat-ring-bg { position:absolute; inset:0; }
+.stat-ring-bg circle { fill:none; stroke:rgba(99,102,241,0.1); stroke-width:4; }
+.stat-ring-progress {
+  position:absolute; inset:0;
+  transform:rotate(-90deg);
+}
+.stat-ring-progress circle {
+  fill:none; stroke:url(#ringGrad); stroke-width:4;
+  stroke-linecap:round;
+  stroke-dasharray:220; stroke-dashoffset:220;
+  transition:stroke-dashoffset 1.8s ease;
+}
+.stat-ring-wrap .stat-num-inner {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Poppins',sans-serif; font-size:20px; font-weight:700; color:var(--indigo);
+}
+.stat-desc { font-size:12.5px; color:var(--page-muted); line-height:1.5; font-weight:500; }
+
+/* Impact rows — horizontal layout */
+.impact-rows { display:flex; flex-direction:column; gap:16px; }
+.impact-row {
+  display:grid; grid-template-columns:auto 1fr auto;
+  align-items:center; gap:1.5rem;
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); padding:1.5rem 1.75rem;
+  transition:transform 0.25s, border-color 0.25s;
+  cursor:default;
+}
+.impact-row:hover { transform:translateX(6px); }
+.impact-row:nth-child(1) { border-left:3px solid var(--indigo); }
+.impact-row:nth-child(1):hover { border-color:var(--indigo); }
+.impact-row:nth-child(2) { border-left:3px solid var(--cyan); }
+.impact-row:nth-child(2):hover { border-color:var(--cyan); }
+.impact-row:nth-child(3) { border-left:3px solid var(--amber); }
+.impact-row:nth-child(3):hover { border-color:var(--amber); }
+
+.impact-icon-wrap {
+  width:48px; height:48px; border-radius:var(--r-sm);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.impact-icon-wrap.indigo { background:var(--indigo-dim); }
+.impact-icon-wrap.cyan   { background:var(--cyan-dim); }
+.impact-icon-wrap.amber  { background:var(--amber-dim); }
+.impact-body h3 { font-size:15px; font-weight:600; color:var(--page-heading); margin-bottom:4px; }
+.impact-body p  { font-size:13px; color:var(--page-muted); line-height:1.6; }
+.impact-metric {
+  text-align:right; flex-shrink:0;
+}
+.impact-metric .metric-val {
+  font-family:'Poppins',sans-serif; font-size:22px; font-weight:700; line-height:1;
+}
+.impact-metric .metric-label { font-size:11px; color:var(--page-muted); margin-top:3px; font-weight:500; }
+
+/* Mini progress bar in impact row */
+.impact-bar-wrap { margin-top:8px; height:3px; background:rgba(255,255,255,0.06); border-radius:3px; overflow:hidden; }
+.impact-bar { height:100%; border-radius:3px; width:0%; transition:width 1.6s ease; }
+.impact-bar.indigo { background:linear-gradient(90deg,var(--indigo),#818CF8); }
+.impact-bar.cyan   { background:linear-gradient(90deg,var(--cyan),#38BDF8); }
+.impact-bar.amber  { background:linear-gradient(90deg,var(--amber),#FCD34D); }
+
+/* ═══════════════════════════════════════════
+   EXPERTISE
+═══════════════════════════════════════════ */
+.exp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; }
+.exp-card {
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); padding:1.4rem 1.5rem;
+  transition:transform 0.2s, border-color 0.2s;
+}
+.exp-card:hover { transform:translateY(-3px); border-color:var(--indigo-border); }
+.exp-card-label {
+  font-size:10.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;
+  color:var(--indigo); margin-bottom:0.85rem;
+  display:flex; align-items:center; gap:6px;
+}
+.exp-card-label::after { content:''; flex:1; height:1px; background:var(--indigo-border); }
+.exp-item { display:flex; gap:9px; font-size:13.5px; line-height:1.5; margin-bottom:9px; color:var(--page-text); font-weight:500; align-items:flex-start; }
+.exp-item:last-child { margin-bottom:0; }
+.exp-dot { width:6px; height:6px; border-radius:50%; background:var(--indigo); flex-shrink:0; margin-top:5px; }
+
+/* ═══════════════════════════════════════════
+   INDUSTRIES
+═══════════════════════════════════════════ */
+.ind-pills { display:flex; flex-wrap:wrap; gap:10px; }
+.ind-pill {
+  font-size:13.5px; padding:8px 18px; border-radius:50px;
+  background:var(--page-card); color:var(--page-muted);
+  border:1px solid var(--page-border); font-weight:500;
+  transition:all 0.2s; cursor:default;
+}
+.ind-pill:hover { border-color:var(--indigo-border); color:#A5B4FC; background:var(--indigo-dim); transform:translateY(-2px); }
+
+/* ═══════════════════════════════════════════
+   APPROACH
+═══════════════════════════════════════════ */
+.approach-grid { display:grid; grid-template-columns:1fr 1fr; gap:3.5rem; align-items:start; }
+.approach-img { border-radius:var(--r); overflow:hidden; aspect-ratio:3/4; box-shadow:var(--sh-xl); position:sticky; top:80px; }
+.approach-img img { width:100%; height:100%; object-fit:cover; filter:brightness(0.85) saturate(0.8); }
+.approach-steps { }
+.step-item {
+  display:flex; gap:1.25rem; padding:1.4rem 0;
+  border-bottom:1px solid var(--page-border);
+  transition:padding-left 0.25s;
+}
+.step-item:last-child { border-bottom:none; }
+.step-item:hover { padding-left:6px; }
+.step-n {
+  font-family:'Poppins',sans-serif; font-size:13px; font-weight:700;
+  color:#fff; background:var(--indigo); width:34px; height:34px; border-radius:50%;
+  flex-shrink:0; display:flex; align-items:center; justify-content:center;
+  margin-top:2px; box-shadow:0 4px 12px rgba(99,102,241,0.4);
+}
+.step-title { font-family:'Poppins',sans-serif; font-size:14px; font-weight:600; margin-bottom:5px; color:var(--page-heading); }
+.step-desc  { font-size:13.5px; color:var(--page-muted); line-height:1.7; }
+
+/* ═══════════════════════════════════════════
+   TECHNICAL WRITING SAMPLES (NEW SECTION)
+═══════════════════════════════════════════ */
+.tech-section {
+  background:var(--page-bg);
+  padding:6rem 3rem;
+  border-bottom:1px solid var(--page-border);
+  position:relative; overflow:hidden;
+}
+.tech-section::before {
+  content:''; position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(6,182,212,0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(99,102,241,0.06) 0%, transparent 50%);
+  pointer-events:none;
+}
+.tech-inner { max-width:1040px; margin:0 auto; position:relative; z-index:1; }
+
+/* Tab switcher */
+.tech-tabs { display:flex; gap:4px; margin-bottom:2.5rem; background:var(--page-card); padding:4px; border-radius:50px; width:fit-content; border:1px solid var(--page-border); }
+.tech-tab {
+  font-size:12.5px; font-weight:600; padding:7px 18px; border-radius:50px;
+  cursor:pointer; color:var(--page-muted); transition:all 0.2s; border:none; background:transparent;
+}
+.tech-tab.active { background:var(--indigo); color:#fff; box-shadow:0 2px 8px rgba(99,102,241,0.4); }
+.tech-tab:not(.active):hover { color:var(--page-text); background:rgba(255,255,255,0.05); }
+
+.tech-pane { display:none; }
+.tech-pane.active { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+
+.tech-card {
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); overflow:hidden;
+  display:flex; flex-direction:column;
+  transition:transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.tech-card:hover { transform:translateY(-5px); border-color:var(--indigo-border); box-shadow:var(--glow-indigo); }
+
+.tech-card-thumb { height:150px; position:relative; overflow:hidden; cursor:pointer; }
+.tech-card-thumb img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; filter:brightness(0.8) saturate(0.7); }
+.tech-card:hover .tech-card-thumb img { transform:scale(1.06); }
+.tech-card-thumb-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to bottom, transparent 20%, rgba(8,11,20,0.85));
+}
+.tech-doc-preview {
+  position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
+  background:rgba(255,255,255,0.96); border-radius:6px;
+  width:55%; padding:10px 12px; box-shadow:0 6px 20px rgba(0,0,0,0.5);
+}
+.tdp-bar { height:7px; border-radius:3px; margin-bottom:8px; }
+.tdp-line { height:4px; border-radius:2px; margin-bottom:6px; }
+.tdp-l1 { background:#CBD5E1; width:88%; }
+.tdp-l2 { background:#E2E8F0; width:72%; }
+.tdp-l3 { background:#CBD5E1; width:80%; }
+.tech-card-body { padding:1.35rem; flex:1; display:flex; flex-direction:column; }
+.tech-card-meta { display:flex; align-items:center; gap:8px; margin-bottom:0.65rem; }
+.tech-card-type {
+  font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:3px 9px; border-radius:50px;
+}
+.tct-indigo { background:var(--indigo-dim); color:#A5B4FC; border:1px solid var(--indigo-border); }
+.tct-cyan   { background:var(--cyan-dim); color:#67E8F9; border:1px solid rgba(6,182,212,0.3); }
+.tct-amber  { background:var(--amber-dim); color:#FCD34D; border:1px solid rgba(245,158,11,0.3); }
+
+/* ── Sample sub-section headings ── */
+.samples-subheading { margin: 2.5rem 0 1.25rem; }
+.ssh-label {
+  display: flex; align-items: flex-start; gap: 1rem;
+  background: var(--page-card); border: 1px solid var(--page-border);
+  border-radius: var(--r); padding: 1.25rem 1.5rem;
+  border-left: 3px solid var(--indigo);
+}
+.ssh-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+.ssh-title {
+  font-family: 'Poppins', sans-serif; font-size: 17px; font-weight: 700;
+  color: var(--page-heading); margin-bottom: 4px;
+}
+.ssh-desc { font-size: 13px; color: var(--page-muted); line-height: 1.65; }
+
+/* ── Divider between sub-sections ── */
+.samples-divider {
+  height: 1px; margin: 3rem 0;
+  background: linear-gradient(90deg, transparent, var(--indigo-border), transparent);
+}
+.tech-card-title { font-family:'Poppins',sans-serif; font-size:15px; font-weight:700; color:var(--page-heading); margin-bottom:7px; line-height:1.3; }
+.tech-card-desc  { font-size:13px; color:var(--page-muted); line-height:1.68; flex:1; margin-bottom:1rem; }
+.tech-skill-tags { display:flex; flex-wrap:wrap; gap:5px; margin-bottom:1rem; }
+.tst {
+  font-size:11px; padding:3px 9px; border-radius:50px; font-weight:500;
+  background:var(--indigo-dim); color:#A5B4FC; border:1px solid var(--indigo-border);
+}
+.tst.cyan  { background:var(--cyan-dim); color:#67E8F9; border-color:rgba(6,182,212,0.3); }
+.tst.amber { background:var(--amber-dim); color:#FCD34D; border-color:rgba(245,158,11,0.3); }
+.tech-card-actions { display:flex; gap:8px; flex-wrap:wrap; }
+.btn-preview {
+  font-size:12.5px; font-weight:600; padding:8px 18px; border-radius:50px;
+  background:var(--indigo); color:#fff; border:1.5px solid var(--indigo);
+  transition:all 0.2s; display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+}
+.btn-preview:hover { background:#4F46E5; transform:translateY(-1px); }
+.btn-preview.cyan  { background:var(--cyan); border-color:var(--cyan); }
+.btn-preview.cyan:hover  { background:#0891B2; }
+.btn-preview.amber { background:var(--amber); border-color:var(--amber); }
+.btn-preview.amber:hover { background:#D97706; }
+.btn-open {
+  font-size:12.5px; font-weight:600; padding:8px 18px; border-radius:50px;
+  background:transparent; color:var(--page-muted); border:1.5px solid var(--page-border);
+  transition:all 0.2s; display:inline-flex; align-items:center; gap:5px;
+}
+.btn-open:hover { border-color:rgba(255,255,255,0.3); color:var(--page-text); }
+
+/* Access note */
+.access-note {
+  margin-top:1.75rem; padding:1rem 1.35rem;
+  background:var(--indigo-dim); border:1px solid var(--indigo-border); border-radius:var(--r-sm);
+  display:flex; gap:10px; align-items:flex-start;
+}
+.access-note p { font-size:13px; color:#A5B4FC; line-height:1.65; }
+.access-note strong { color:#C4B5FD; }
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO — DYNAMIC THEME SWITCHING
+═══════════════════════════════════════════ */
+.portfolio-section {
+  padding:6rem 3rem;
+  border-bottom:1px solid var(--page-border);
+  transition:background 0.6s ease;
+}
+.portfolio-inner { max-width:1040px; margin:0 auto; }
+
+/* Theme switcher bar */
+.theme-switcher {
+  display:flex; gap:8px; flex-wrap:wrap; margin-bottom:2.5rem;
+  align-items:center;
+}
+.theme-switcher-label { font-size:12px; color:var(--page-muted); font-weight:500; margin-right:4px; }
+.theme-btn {
+  display:flex; align-items:center; gap:6px;
+  font-size:12px; font-weight:600; padding:6px 14px; border-radius:50px;
+  cursor:pointer; border:1.5px solid var(--page-border);
+  background:var(--page-card); color:var(--page-muted);
+  transition:all 0.2s;
+}
+.theme-btn .tb-dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; }
+.theme-btn.active, .theme-btn:hover { color:#fff; border-color:transparent; }
+.tb-purple.active, .tb-purple:hover { background:var(--indigo); box-shadow:0 2px 8px rgba(99,102,241,0.4); }
+.tb-teal.active,   .tb-teal:hover   { background:var(--cyan);   box-shadow:0 2px 8px rgba(6,182,212,0.4); }
+.tb-gold.active,   .tb-gold:hover   { background:var(--amber);  box-shadow:0 2px 8px rgba(245,158,11,0.4); }
+
+/* Portfolio grid */
+.port-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:20px; }
+.port-card {
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); overflow:hidden;
+  transition:transform 0.28s, border-color 0.28s, box-shadow 0.28s;
+  display:flex; flex-direction:column;
+  /* 3D tilt base */
+  transform-style:preserve-3d; perspective:800px;
+}
+.port-card:hover { transform:translateY(-6px); box-shadow:var(--sh-xl); }
+.port-thumb { height:170px; position:relative; overflow:hidden; }
+.port-thumb img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; filter:brightness(0.85) saturate(0.8); }
+.port-card:hover .port-thumb img { transform:scale(1.07); filter:brightness(0.95) saturate(1); }
+.port-thumb-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, transparent 20%, rgba(8,11,20,0.8)); }
+.port-thumb-top { position:absolute; top:12px; right:12px; display:flex; gap:6px; }
+.port-live-badge {
+  display:flex; align-items:center; gap:5px;
+  font-size:10px; font-weight:700; padding:4px 10px; border-radius:50px;
+  background:rgba(16,185,129,0.2); color:#34D399; border:1px solid rgba(16,185,129,0.3);
+}
+.port-live-dot { width:5px; height:5px; border-radius:50%; background:#34D399; animation:pulse 2s infinite; }
+.port-tag {
+  position:absolute; bottom:12px; left:12px;
+  font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:4px 10px; border-radius:50px; color:#fff;
+}
+.pt-indigo { background:var(--indigo); }
+.pt-cyan   { background:var(--cyan); }
+.pt-amber  { background:rgba(180,83,9,0.9); }
+
+.port-body { padding:1.5rem; flex:1; display:flex; flex-direction:column; }
+.port-case-badge {
+  display:inline-flex; align-items:center; gap:5px;
+  font-size:10px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
+  padding:3px 10px; border-radius:50px; margin-bottom:0.8rem; width:fit-content;
+  background:var(--indigo-dim); color:#A5B4FC; border:1px solid var(--indigo-border);
+}
+.port-title { font-family:'Poppins',sans-serif; font-size:16px; font-weight:700; color:var(--page-heading); margin-bottom:6px; }
+.port-desc  { font-size:13.5px; color:var(--page-muted); line-height:1.7; flex:1; margin-bottom:1.25rem; font-weight:500; }
+
+.case-block { border-top:1px solid var(--page-border); padding-top:1rem; margin-top:0.5rem; }
+.case-row { margin-bottom:0.75rem; }
+.case-row:last-child { margin-bottom:0; }
+.case-lbl { font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--indigo); margin-bottom:3px; }
+.case-txt { font-size:12.5px; color:var(--page-muted); line-height:1.62; font-weight:500; }
+.case-win {
+  font-size:12.5px; color:var(--emerald); line-height:1.62; font-weight:600;
+  padding:4px 8px; background:var(--emerald-dim); border-radius:var(--r-xs); display:inline-block;
+}
+
+.port-footer { margin-top:1.25rem; display:flex; align-items:center; justify-content:space-between; }
+.port-link {
+  font-size:13px; font-weight:600; display:inline-flex; align-items:center; gap:5px;
+  padding:8px 18px; border-radius:50px; transition:all 0.2s;
+}
+.pl-indigo { color:var(--indigo); border:1.5px solid var(--indigo-border); }
+.pl-indigo:hover { background:var(--indigo); color:#fff; border-color:var(--indigo); }
+.pl-cyan   { color:var(--cyan); border:1.5px solid rgba(6,182,212,0.3); }
+.pl-cyan:hover   { background:var(--cyan); color:#fff; }
+.pl-amber  { color:var(--amber); border:1.5px solid rgba(245,158,11,0.3); }
+.pl-amber:hover  { background:var(--amber); color:#fff; }
+
+/* ═══════════════════════════════════════════
+   WHY CHOOSE ME
+═══════════════════════════════════════════ */
+.why-feature {
+  background:linear-gradient(135deg,var(--indigo),#4F46E5);
+  border-radius:var(--r); padding:2rem 2.5rem;
+  margin-bottom:16px; position:relative; overflow:hidden;
+}
+.why-feature::before {
+  content:''; position:absolute; top:-50%; right:-10%; width:300px; height:300px;
+  border-radius:50%; background:rgba(255,255,255,0.06); pointer-events:none;
+}
+.why-feature h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:#fff; margin-bottom:0.5rem; }
+.why-feature p  { font-size:15px; color:rgba(255,255,255,0.75); line-height:1.75; max-width:600px; }
+
+.why-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:14px; }
+.why-card {
+  background:var(--page-card); border:1px solid var(--page-border);
+  border-radius:var(--r); padding:1.6rem;
+  transition:transform 0.2s, border-color 0.2s; position:relative; overflow:hidden;
+}
+/* Sonar ping on icon hover */
+.why-icon-wrap { position:relative; display:inline-flex; margin-bottom:1rem; }
+.why-icon-wrap::after {
+  content:''; position:absolute; inset:-8px; border-radius:50%;
+  border:1.5px solid rgba(99,102,241,0.4);
+  opacity:0; transform:scale(0.5);
+  transition:opacity 0.3s, transform 0.4s;
+}
+.why-card:hover .why-icon-wrap::after { opacity:1; transform:scale(1.2); }
+.why-card:hover { transform:translateY(-4px); border-color:var(--indigo-border); }
+.why-card h3 { font-size:14.5px; font-weight:600; margin-bottom:7px; color:var(--page-heading); }
+.why-card p  { font-size:13px; color:var(--page-muted); line-height:1.7; }
+
+/* ═══════════════════════════════════════════
+   DOC PREVIEW MODAL
+═══════════════════════════════════════════ */
+.modal-overlay {
+  position:fixed; inset:0; z-index:800;
+  background:rgba(4,5,13,0.92); backdrop-filter:blur(12px);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity 0.3s;
+}
+.modal-overlay.open { opacity:1; pointer-events:all; }
+.modal-box {
+  background:#0F1623; border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px; width:92%; max-width:860px; max-height:90vh;
+  display:flex; flex-direction:column; overflow:hidden;
+  transform:scale(0.92) translateY(20px); transition:transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow:0 40px 100px rgba(0,0,0,0.7);
+}
+.modal-overlay.open .modal-box { transform:scale(1) translateY(0); }
+.modal-header {
+  padding:1.1rem 1.5rem; border-bottom:1px solid rgba(255,255,255,0.07);
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(255,255,255,0.02);
+}
+.modal-title { font-family:'Poppins',sans-serif; font-size:14px; font-weight:600; color:#F0F4FF; }
+.modal-actions { display:flex; gap:10px; align-items:center; }
+.modal-open-link {
+  font-size:12px; font-weight:600; padding:6px 15px; border-radius:50px;
+  background:var(--indigo); color:#fff; transition:background 0.15s;
+}
+.modal-open-link:hover { background:#4F46E5; }
+.modal-close-btn {
+  width:30px; height:30px; border-radius:50%; border:none;
+  background:rgba(255,255,255,0.08); color:#7D8FA8; cursor:pointer;
+  font-size:16px; display:flex; align-items:center; justify-content:center;
+  transition:all 0.15s;
+}
+.modal-close-btn:hover { background:rgba(255,255,255,0.15); color:#F0F4FF; }
+.modal-frame-wrap { flex:1; position:relative; overflow:hidden; min-height:500px; }
+.modal-loading {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:14px; background:#0F1623; z-index:2;
+}
+.modal-spinner {
+  width:36px; height:36px; border:3px solid rgba(99,102,241,0.15);
+  border-top-color:var(--indigo); border-radius:50%; animation:spin 0.75s linear infinite;
+}
+@keyframes spin { to{ transform:rotate(360deg); } }
+.modal-loading p { font-size:13px; color:#4B5E78; }
+.modal-frame-wrap iframe { width:100%; height:100%; border:none; min-height:520px; }
+
+/* ═══════════════════════════════════════════
+   CTA SECTION
+═══════════════════════════════════════════ */
+.cta-section {
+  padding:7rem 3rem; text-align:center; position:relative; overflow:hidden;
+  background:var(--page-bg);
+}
+.cta-section::before {
+  content:''; position:absolute; inset:0;
+  background:url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=1400&q=50&fit=crop') center/cover;
+  opacity:0.03;
+}
+.cta-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:600px; height:400px; border-radius:50%; background:radial-gradient(ellipse,rgba(99,102,241,0.08) 0%,transparent 70%); pointer-events:none; }
+.cta-inner { position:relative; z-index:2; max-width:640px; margin:0 auto; }
+.cta-eyebrow { font-size:11px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#A5B4FC; margin-bottom:1rem; }
+.cta-inner h2 { font-family:'Playfair Display',serif; font-size:46px; font-weight:800; color:#F0F4FF; line-height:1.15; margin-bottom:1rem; }
+.cta-inner h2 em { font-style:italic; color:#A5B4FC; }
+.cta-inner p { font-size:16px; color:#4B5E78; line-height:1.8; margin-bottom:2.5rem; max-width:480px; margin-left:auto; margin-right:auto; }
+.cta-btns { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-bottom:2rem; }
+.cta-contacts { display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; }
+.cta-contacts a { font-size:13px; color:#4B5E78; display:flex; align-items:center; gap:5px; transition:color 0.2s; }
+.cta-contacts a:hover { color:#A5B4FC; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background:#04060F; padding:3.5rem 3rem;
+  display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; align-items:start;
+  border-top:1px solid rgba(255,255,255,0.05);
+}
+.footer-brand { font-family:'Poppins',sans-serif; font-size:20px; font-weight:700; color:#F0F4FF; }
+.footer-brand span { color:#818CF8; }
+.footer-tagline { font-size:13px; color:#2D3E52; line-height:1.65; max-width:280px; margin-top:8px; }
+.footer-col-title { font-size:10.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#2D3E52; margin-bottom:1rem; }
+.footer-links { list-style:none; display:flex; flex-direction:column; gap:0.65rem; }
+.footer-links a { font-size:13.5px; color:#4B5E78; transition:color 0.15s; }
+.footer-links a:hover { color:#F0F4FF; }
+.footer-bottom {
+  background:#020408; padding:1.1rem 3rem;
+  display:flex; justify-content:space-between; align-items:center;
+  border-top:1px solid rgba(255,255,255,0.03);
+  font-size:12px; color:#1E2D3E; flex-wrap:wrap; gap:0.5rem;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════ */
+.anim-up    { opacity:0; transform:translateY(32px); transition:opacity 0.75s ease, transform 0.75s ease; }
+.anim-left  { opacity:0; transform:translateX(-36px); transition:opacity 0.75s ease, transform 0.75s ease; }
+.anim-right { opacity:0; transform:translateX(36px);  transition:opacity 0.75s ease, transform 0.75s ease; }
+.anim-scale { opacity:0; transform:scale(0.9);        transition:opacity 0.65s ease, transform 0.65s ease; }
+.anim-blur  { opacity:0; filter:blur(6px);             transition:opacity 0.7s ease, filter 0.7s ease; }
+.anim-up.in, .anim-left.in, .anim-right.in, .anim-scale.in { opacity:1; transform:none; }
+.anim-blur.in { opacity:1; filter:blur(0); }
+
+/* Stagger grid children */
+.stagger-grid > * {
+  opacity:0; transform:translateY(24px);
+  transition:opacity 0.6s ease, transform 0.6s ease;
+}
+.stagger-grid.in > *:nth-child(1){ opacity:1; transform:none; transition-delay:0s; }
+.stagger-grid.in > *:nth-child(2){ opacity:1; transform:none; transition-delay:0.1s; }
+.stagger-grid.in > *:nth-child(3){ opacity:1; transform:none; transition-delay:0.2s; }
+.stagger-grid.in > *:nth-child(4){ opacity:1; transform:none; transition-delay:0.3s; }
+.stagger-grid.in > *:nth-child(5){ opacity:1; transform:none; transition-delay:0.4s; }
+.stagger-grid.in > *:nth-child(6){ opacity:1; transform:none; transition-delay:0.5s; }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media(max-width:960px){
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:9rem 2rem 4rem; }
+  .hero h1 { font-size:40px; }
+  .about-grid { grid-template-columns:1fr; gap:3rem; }
+  .about-img-wrap { order:-1; }
+  .approach-grid { grid-template-columns:1fr; }
+  .approach-img { display:none; }
+  footer { grid-template-columns:1fr 1fr; }
+}
+@media(max-width:640px){
+  .nav { padding:0 1.25rem; }
+  .nav-links { display:none; }
+  .nav-menu-btn { display:flex; }
+  .sec, .results-section, .tech-section, .portfolio-section, .cta-section { padding:4rem 1.5rem; }
+  .hero-left { padding:8rem 1.5rem 3.5rem; }
+  .hero h1 { font-size:30px; }
+  .results-stats { grid-template-columns:1fr 1fr; }
+  .impact-row { grid-template-columns:auto 1fr; }
+  .impact-metric { display:none; }
+  .proof-strip { padding:1.5rem; gap:1.25rem; }
+  .proof-div { display:none; }
+  footer { grid-template-columns:1fr; padding:2.5rem 1.5rem; }
+  .footer-bottom { flex-direction:column; padding:1rem 1.5rem; text-align:center; }
+  .cta-inner h2 { font-size:30px; }
+  .about-img-frame { aspect-ratio:3/2; }
+  .tech-pane.active { grid-template-columns:1fr; }
+  .port-grid { grid-template-columns:1fr; }
+  .theme-switcher { flex-wrap:wrap; }
+}
+</style>
+</head>
+<body data-theme="midnight">
+
+<!-- SVG gradient def for rings -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<!-- Scroll Progress -->
+<div id="scroll-bar"></div>
+
+
+
+<!-- Doc Modal -->
+<div class="modal-overlay" id="docModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle">Writing Sample</div>
+      <div class="modal-actions">
+        <a href="#" id="modalLink" target="_blank" class="modal-open-link">Open in Google Docs ↗</a>
+        <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-frame-wrap">
+      <div class="modal-loading" id="modalLoading">
+        <div class="modal-spinner"></div>
+        <p>Loading document preview…</p>
+      </div>
+      <iframe id="modalFrame" src="" onload="document.getElementById('modalLoading').style.display='none'" style="min-height:520px;"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ NAV ═══ -->
+<nav class="nav" id="mainNav">
+  <a href="#" class="nav-logo">Usman<span>Ghani</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:usmanghani2004611@gmail.com" class="nav-cta">Let's grow your traffic</a>
+  <div class="nav-menu-btn" id="menuBtn">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-glow-1"></div>
+  <div class="hero-glow-2"></div>
+  <div class="hero-left">
+    <div class="hero-tag">
+      <span class="hero-dot"></span>
+      Available for new projects
+    </div>
+    <h1>
+      <span class="plain">I write SEO content that </span><br>
+      <span class="grad">Ranks, Converts</span><br>
+      <span class="plain">&amp; Builds Authority</span>
+    </h1>
+    <div class="hero-sub-wrap">
+      <div class="hero-sub-static">I'm Usman Ghani — Senior SEO Content Writer</div>
+      <div class="hero-sub-dynamic">
+        <span class="typewriter-text" id="typewriterText"></span>
+        <span class="typewriter-cursor"></span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="mailto:usmanghani2004611@gmail.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="2.5" width="12" height="9" rx="1.2" stroke="white" stroke-width="1.1"/><path d="M1 4.5l6 4.5 6-4.5" stroke="white" stroke-width="1.1"/></svg>
+        Let's grow your traffic
+      </a>
+      <a href="#portfolio" class="btn-ghost">
+        See proven results ↓
+      </a>
+    </div>
+    <div class="hero-badges">
+      <span class="hbadge">SEO-driven</span>
+      <span class="hbadge">E-E-A-T Optimized</span>
+      <span class="hbadge">Conversion Copywriting</span>
+      <span class="hbadge">Topical Authority</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-img"></div>
+    <div class="hc-stack">
+      <div class="hc">
+        <div class="hc-label">Organic Traffic Growth</div>
+        <div class="hc-val">3x Average Increase</div>
+        <div class="hc-sub">Across optimized service pages</div>
+        <div class="hc-bar"><div class="hc-bar-fill" style="--target:82%"></div></div>
+      </div>
+      <div class="hc">
+        <div class="hc-label">Keyword Rankings</div>
+        <div class="hc-val">Top 3 Local Positions</div>
+        <div class="hc-sub">For geo-targeted landing pages</div>
+        <div class="hc-bar"><div class="hc-bar-fill" style="--target:91%"></div></div>
+      </div>
+      <div class="hc">
+        <div class="hc-label">E-E-A-T Compliance</div>
+        <div class="hc-val">100% on All Deliverables</div>
+        <div class="hc-sub">Experience · Expertise · Authority · Trust</div>
+        <div class="hc-bar"><div class="hc-bar-fill" style="--target:100%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROOF STRIP ═══ -->
+<div class="proof-strip">
+  <div class="proof-item"><div class="proof-num">5+</div><div class="proof-label">Industries Served</div></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-num">3x</div><div class="proof-label">Avg Traffic Growth</div></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-num">100%</div><div class="proof-label">E-E-A-T Compliant</div></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-num">Top 3</div><div class="proof-label">Local Rankings Achieved</div></div>
+  <div class="proof-div"></div>
+  <div class="proof-item"><div class="proof-num">10+</div><div class="proof-label">Projects Delivered</div></div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<section class="sec" id="about">
+  <div class="sec-inner">
+    <div class="about-grid">
+      <div class="about-img-wrap anim-left">
+        <div class="about-img-frame">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=700&q=85&fit=crop" alt="Content writing workspace" loading="lazy">
+        </div>
+        <div class="about-badge"><div class="bn">Senior</div><div class="bt">SEO Content Writer</div></div>
+      </div>
+      <div class="anim-right">
+        <div class="sec-eyebrow">About me</div>
+        <h2>Where SEO strategy meets conversion psychology</h2>
+        <p style="font-size:15px;color:var(--page-muted);line-height:1.82;margin-bottom:1rem;font-weight:500;">
+          I'm a results-driven SEO content writer specializing in high-converting, search-optimized content aligned with modern digital marketing frameworks. My work blends strategic SEO, persuasive storytelling, and user-focused writing — helping businesses rank higher, engage better, and convert more effectively.
+        </p>
+        <p style="font-size:15px;color:var(--page-muted);line-height:1.82;margin-bottom:0;font-weight:500;">
+          With hands-on experience across home services, events, and local businesses, I understand that great content isn't just about words — it's about building authority, trust, and driving measurable business outcomes.
+        </p>
+        <div class="about-quote">
+          <p>I create content that doesn't just fill pages — it drives traffic, builds authority, and generates measurable results.</p>
+        </div>
+        <div class="skill-pills">
+          <span class="skill-pill">Semantic SEO</span>
+          <span class="skill-pill">E-E-A-T</span>
+          <span class="skill-pill">STDC Framework</span>
+          <span class="skill-pill">Topical Authority</span>
+          <span class="skill-pill">Conversion Copy</span>
+          <span class="skill-pill">On-Page SEO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PHILOSOPHY ═══ -->
+<section class="sec" id="philosophy" data-scroll-theme="indigo">
+  <div class="sec-inner">
+    <div class="anim-up">
+      <div class="sec-eyebrow">Content philosophy</div>
+      <h2>How I think about content</h2>
+      <p class="sec-desc">Four principles that guide every word I write — because great content is never an accident.</p>
+    </div>
+    <div class="phil-grid stagger-grid">
+      <div class="phil-card">
+        <div class="phil-num">01</div>
+        <h3>Intent before keywords</h3>
+        <p>Ranking is a byproduct of genuinely answering what users need. I research intent first, then map keywords to it — never the other way around.</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">02</div>
+        <h3>Authority is earned, not claimed</h3>
+        <p>E-E-A-T isn't a checklist. It's built through depth, specificity, and structured expertise that signals credibility to readers and search engines alike.</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">03</div>
+        <h3>Every click is a micro-conversion</h3>
+        <p>From headline to CTA, each element should move the reader forward. SEO gets them to the page — conversion psychology keeps them there.</p>
+      </div>
+      <div class="phil-card">
+        <div class="phil-num">04</div>
+        <h3>Structure is a ranking signal</h3>
+        <p>Clean hierarchy and logical flow reduce bounce rate, increase dwell time, and signal content quality directly to Google's ranking systems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ RESULTS & IMPACT — FULL REDESIGN ═══ -->
+<section class="results-section" id="results" data-scroll-theme="teal">
+  <div class="results-inner">
+    <div class="anim-up">
+      <div class="sec-eyebrow">Results &amp; impact</div>
+      <h2>Content that moves the needle</h2>
+      <p class="sec-desc">Measured by rankings, conversions, and engagement — not word counts or vanity metrics.</p>
+    </div>
+
+    <!-- Animated counter ring cards -->
+    <div class="results-stats stagger-grid" id="statsGrid">
+      <!-- Card 1 -->
+      <div class="stat-card">
+        <div class="stat-ring-wrap">
+          <svg class="stat-ring-bg"  viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/></svg>
+          <svg class="stat-ring-progress" viewBox="0 0 80 80" data-progress="82">
+            <circle cx="40" cy="40" r="34" style="stroke-dasharray:214;stroke-dashoffset:214;"/>
+          </svg>
+          <div class="stat-num-inner" data-target="3" data-suffix="x">0x</div>
+        </div>
+        <div class="stat-desc">Average organic traffic growth for optimized service pages</div>
+      </div>
+      <!-- Card 2 -->
+      <div class="stat-card">
+        <div class="stat-ring-wrap">
+          <svg class="stat-ring-bg"  viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/></svg>
+          <svg class="stat-ring-progress" viewBox="0 0 80 80" data-progress="95">
+            <circle cx="40" cy="40" r="34" style="stroke-dasharray:214;stroke-dashoffset:214;"/>
+          </svg>
+          <div class="stat-num-inner" data-target="3" data-prefix="Top ">Top 0</div>
+        </div>
+        <div class="stat-desc">Local keyword rankings across geo-targeted landing page projects</div>
+      </div>
+      <!-- Card 3 -->
+      <div class="stat-card">
+        <div class="stat-ring-wrap">
+          <svg class="stat-ring-bg"  viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/></svg>
+          <svg class="stat-ring-progress" viewBox="0 0 80 80" data-progress="100">
+            <circle cx="40" cy="40" r="34" style="stroke-dasharray:214;stroke-dashoffset:214;"/>
+          </svg>
+          <div class="stat-num-inner" data-target="100" data-suffix="%">0%</div>
+        </div>
+        <div class="stat-desc">E-E-A-T framework compliance across all content deliverables</div>
+      </div>
+      <!-- Card 4 -->
+      <div class="stat-card">
+        <div class="stat-ring-wrap">
+          <svg class="stat-ring-bg"  viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/></svg>
+          <svg class="stat-ring-progress" viewBox="0 0 80 80" data-progress="60">
+            <circle cx="40" cy="40" r="34" style="stroke-dasharray:214;stroke-dashoffset:214;"/>
+          </svg>
+          <div class="stat-num-inner" data-target="5" data-suffix="+">0+</div>
+        </div>
+        <div class="stat-desc">Industries served with tailored, data-driven content strategies</div>
+      </div>
+    </div>
+
+    <!-- Impact rows -->
+    <div class="impact-rows stagger-grid">
+      <div class="impact-row">
+        <div class="impact-icon-wrap indigo">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 17l5.5-7 4 4 4-5.5 3.5 4.5" stroke="#6366F1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="impact-body">
+          <h3>Higher search rankings</h3>
+          <p>Semantic SEO and topical authority building that earns sustainable positions — not short-term tricks that fade.</p>
+          <div class="impact-bar-wrap"><div class="impact-bar indigo" data-width="82"></div></div>
+        </div>
+        <div class="impact-metric">
+          <div class="metric-val" style="color:var(--indigo)">↑ 82%</div>
+          <div class="metric-label">Avg rank improvement</div>
+        </div>
+      </div>
+      <div class="impact-row">
+        <div class="impact-icon-wrap cyan">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 18V4M6 9l5-5 5 5" stroke="#06B6D4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="impact-body">
+          <h3>Improved conversion rates</h3>
+          <p>Persuasive frameworks and psychological triggers that turn readers into qualified leads consistently.</p>
+          <div class="impact-bar-wrap"><div class="impact-bar cyan" data-width="71"></div></div>
+        </div>
+        <div class="impact-metric">
+          <div class="metric-val" style="color:var(--cyan)">↑ 71%</div>
+          <div class="metric-label">Conversion lift</div>
+        </div>
+      </div>
+      <div class="impact-row">
+        <div class="impact-icon-wrap amber">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="7" stroke="#F59E0B" stroke-width="1.8"/><path d="M11 8v3.5l2.5 2.5" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div class="impact-body">
+          <h3>Stronger dwell time</h3>
+          <p>Structured, scannable content that keeps users engaged longer — a compound signal that builds authority.</p>
+          <div class="impact-bar-wrap"><div class="impact-bar amber" data-width="65"></div></div>
+        </div>
+        <div class="impact-metric">
+          <div class="metric-val" style="color:var(--amber)">↓ 65%</div>
+          <div class="metric-label">Bounce rate reduction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERTISE ═══ -->
+<section class="sec" id="expertise">
+  <div class="sec-inner">
+    <div class="anim-up">
+      <div class="sec-eyebrow">Core expertise</div>
+      <h2>What I bring to every project</h2>
+      <p class="sec-desc">A full-stack content skill set — from research and strategy through to writing, structure, and optimization.</p>
+    </div>
+    <div class="exp-grid stagger-grid">
+      <div class="exp-card">
+        <div class="exp-card-label">SEO Strategy</div>
+        <div class="exp-item"><span class="exp-dot"></span>Semantic SEO &amp; topical authority</div>
+        <div class="exp-item"><span class="exp-dot"></span>Competitor &amp; content gap analysis</div>
+        <div class="exp-item"><span class="exp-dot"></span>Keyword clustering &amp; intent mapping</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-label">Content Frameworks</div>
+        <div class="exp-item"><span class="exp-dot"></span>E-E-A-T optimized content</div>
+        <div class="exp-item"><span class="exp-dot"></span>STDC Framework (See, Think, Do, Care)</div>
+        <div class="exp-item"><span class="exp-dot"></span>On-page SEO optimization</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-label">Content Types</div>
+        <div class="exp-item"><span class="exp-dot"></span>Landing pages &amp; sales funnels</div>
+        <div class="exp-item"><span class="exp-dot"></span>Website content &amp; service pages</div>
+        <div class="exp-item"><span class="exp-dot"></span>Blog posts &amp; long-form articles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INDUSTRIES ═══ -->
+<section class="sec">
+  <div class="sec-inner anim-up">
+    <div class="sec-eyebrow">Industries served</div>
+    <h2>Across markets and niches</h2>
+    <p class="sec-desc">Proven ability to adapt tone, voice, and strategy for radically different audiences and business types.</p>
+    <div class="ind-pills">
+      <span class="ind-pill">Home Services</span>
+      <span class="ind-pill">Foundation &amp; Structural Repair</span>
+      <span class="ind-pill">Events &amp; Hospitality</span>
+      <span class="ind-pill">Local Businesses</span>
+      <span class="ind-pill">Service Contractors</span>
+      <span class="ind-pill">Digital Marketing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ APPROACH ═══ -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="anim-up">
+      <div class="sec-eyebrow">Writing approach</div>
+      <h2>A process built for performance</h2>
+    </div>
+    <div class="approach-grid">
+      <div class="approach-img anim-left">
+        <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?w=700&q=85&fit=crop&crop=top" alt="SEO writing process" loading="lazy">
+      </div>
+      <div class="approach-steps anim-right">
+        <div class="step-item"><div class="step-n">1</div><div><div class="step-title">Research aligned with search intent</div><div class="step-desc">Every piece starts with understanding what users actually need — not just what ranks on the surface.</div></div></div>
+        <div class="step-item"><div class="step-n">2</div><div><div class="step-title">Keyword clustering using semantic SEO</div><div class="step-desc">Grouping related terms to build topical depth and signal expertise to search engines at scale.</div></div></div>
+        <div class="step-item"><div class="step-n">3</div><div><div class="step-title">Structuring for engagement &amp; readability</div><div class="step-desc">Clean hierarchy and logical flow that keeps users reading and naturally reduces bounce rate.</div></div></div>
+        <div class="step-item"><div class="step-n">4</div><div><div class="step-title">Psychological triggers &amp; persuasive copy</div><div class="step-desc">Strategic use of trust signals, authority cues, and urgency to move readers toward conversion.</div></div></div>
+        <div class="step-item"><div class="step-n">5</div><div><div class="step-title">Dual optimization — user &amp; search engine</div><div class="step-desc">Balancing technical SEO with genuine readability — never sacrificing one for the other.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TECHNICAL WRITING SAMPLES ═══ -->
+<section class="tech-section" id="writing" data-scroll-theme="amber">
+  <div class="tech-inner">
+
+    <!-- Section header -->
+    <div class="anim-up">
+      <div class="sec-eyebrow" style="color:var(--cyan);">Writing samples</div>
+      <h2 style="color:var(--page-heading);">Read my work — right here</h2>
+      <p class="sec-desc">Preview every document inline without leaving the page, or open it directly in Google Docs. No login needed.</p>
+    </div>
+
+    <!-- ── Sub-section A: SEO & Conversion Writing ── -->
+    <div class="samples-subheading anim-up">
+      <div class="ssh-label">
+        <span class="ssh-icon">✍️</span>
+        <div>
+          <div class="ssh-title">SEO &amp; Conversion Writing</div>
+          <div class="ssh-desc">Search-optimized content built to rank and convert — keyword strategy, E-E-A-T structure, and persuasive copy in action.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab switcher — SEO & Conversion -->
+    <div class="tech-tabs" role="tablist" style="margin-bottom:1.5rem;">
+      <button class="tech-tab active" onclick="switchTab('seo',this)" role="tab">SEO Content</button>
+      <button class="tech-tab" onclick="switchTab('conversion',this)" role="tab">Conversion Copy</button>
+      <button class="tech-tab" onclick="switchTab('seoboth',this)" role="tab">View Both</button>
+    </div>
+
+    <!-- Tab: SEO Content -->
+    <div class="tech-pane active stagger-grid" id="pane-seo">
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/preview','SEO Writing Sample — Strategic Content Piece','https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/edit')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=700&q=80&fit=crop" alt="SEO writing sample" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview">
+            <div class="tdp-bar" style="background:var(--indigo)"></div>
+            <div class="tdp-line tdp-l1"></div>
+            <div class="tdp-line tdp-l2"></div>
+            <div class="tdp-line tdp-l3"></div>
+          </div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta">
+            <span class="tech-card-type tct-indigo">SEO Content</span>
+            <span style="font-size:11px;color:var(--page-muted);">Sample 01</span>
+          </div>
+          <div class="tech-card-title">Strategic SEO Content Piece</div>
+          <div class="tech-card-desc">Demonstrates keyword clustering, semantic content structure, E-E-A-T signals, and conversion-focused copy. A direct look at writing quality and strategic thinking applied to a real brief.</div>
+          <div class="tech-skill-tags">
+            <span class="tst">Keyword Clustering</span>
+            <span class="tst">E-E-A-T</span>
+            <span class="tst cyan">Semantic Structure</span>
+            <span class="tst">Search Intent</span>
+          </div>
+          <div class="tech-card-actions">
+            <span class="btn-preview" onclick="openModal('https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/preview','SEO Writing Sample — Strategic Content Piece','https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/edit')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2"/><path d="M4 6h4M8 4l2 2-2 2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Preview here
+            </span>
+            <a class="btn-open" href="https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/edit" target="_blank">Open in Docs ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Conversion Copy -->
+    <div class="tech-pane stagger-grid" id="pane-conversion">
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/preview','Conversion Copy & On-Page SEO','https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/edit')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&q=80&fit=crop" alt="Conversion copywriting sample" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview">
+            <div class="tdp-bar" style="background:var(--cyan)"></div>
+            <div class="tdp-line tdp-l2"></div>
+            <div class="tdp-line tdp-l1"></div>
+            <div class="tdp-line tdp-l3"></div>
+          </div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta">
+            <span class="tech-card-type tct-cyan">Conversion Copy</span>
+            <span style="font-size:11px;color:var(--page-muted);">Sample 02</span>
+          </div>
+          <div class="tech-card-title">Conversion Copy &amp; On-Page SEO</div>
+          <div class="tech-card-desc">Showcases persuasive conversion copywriting, content architecture, and on-page SEO — demonstrating the full process from research and intent mapping to final delivery.</div>
+          <div class="tech-skill-tags">
+            <span class="tst cyan">Conversion Copywriting</span>
+            <span class="tst cyan">On-Page SEO</span>
+            <span class="tst">Persuasion Framework</span>
+            <span class="tst">CTA Strategy</span>
+          </div>
+          <div class="tech-card-actions">
+            <span class="btn-preview cyan" onclick="openModal('https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/preview','Conversion Copy & On-Page SEO','https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/edit')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2"/><path d="M4 6h4M8 4l2 2-2 2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Preview here
+            </span>
+            <a class="btn-open" href="https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/edit" target="_blank">Open in Docs ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: View Both SEO samples -->
+    <div class="tech-pane stagger-grid" id="pane-seoboth">
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/preview','SEO Writing Sample — Strategic Content Piece','https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/edit')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=700&q=80&fit=crop" alt="SEO writing sample" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview"><div class="tdp-bar" style="background:var(--indigo)"></div><div class="tdp-line tdp-l1"></div><div class="tdp-line tdp-l2"></div><div class="tdp-line tdp-l3"></div></div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta"><span class="tech-card-type tct-indigo">SEO Content</span><span style="font-size:11px;color:var(--page-muted);">Sample 01</span></div>
+          <div class="tech-card-title">Strategic SEO Content Piece</div>
+          <div class="tech-card-desc">Keyword clustering, E-E-A-T signals, and conversion copy applied to a complete real-world brief.</div>
+          <div class="tech-card-actions">
+            <span class="btn-preview" onclick="openModal('https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/preview','SEO Writing Sample — Strategic Content Piece','https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/edit')">Preview here</span>
+            <a class="btn-open" href="https://docs.google.com/document/d/1laZOZcT2lM4ZfvpR2yXn6UAuMcygA9vPWQPdvK5fgqs/edit" target="_blank">Open ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/preview','Conversion Copy & On-Page SEO','https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/edit')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=700&q=80&fit=crop" alt="Conversion copy sample" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview"><div class="tdp-bar" style="background:var(--cyan)"></div><div class="tdp-line tdp-l2"></div><div class="tdp-line tdp-l1"></div><div class="tdp-line tdp-l3"></div></div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta"><span class="tech-card-type tct-cyan">Conversion Copy</span><span style="font-size:11px;color:var(--page-muted);">Sample 02</span></div>
+          <div class="tech-card-title">Conversion Copy &amp; On-Page SEO</div>
+          <div class="tech-card-desc">Persuasive architecture and on-page SEO optimization from research through to delivery.</div>
+          <div class="tech-card-actions">
+            <span class="btn-preview cyan" onclick="openModal('https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/preview','Conversion Copy & On-Page SEO','https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/edit')">Preview here</span>
+            <a class="btn-open" href="https://docs.google.com/document/d/17L21WVpnXLTDdJYec-ngVPmzitDlm25TE5FSfpu81mk/edit" target="_blank">Open ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Divider ── -->
+    <div class="samples-divider anim-up"></div>
+
+    <!-- ── Sub-section B: Technical Writing Samples ── -->
+    <div class="samples-subheading anim-up">
+      <div class="ssh-label">
+        <span class="ssh-icon">🛠️</span>
+        <div>
+          <div class="ssh-title">Technical Writing Samples</div>
+          <div class="ssh-desc">Developer-focused documentation, CRM user guides, and knowledge base articles — structured for clarity, usability, and technical accuracy.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab switcher — Technical Writing -->
+    <div class="tech-tabs" role="tablist" style="margin-bottom:1.5rem;">
+      <button class="tech-tab active" onclick="switchTab('api',this)" role="tab">API Documentation</button>
+      <button class="tech-tab" onclick="switchTab('crm',this)" role="tab">CRM Guide</button>
+      <button class="tech-tab" onclick="switchTab('kb',this)" role="tab">Knowledge Base</button>
+      <button class="tech-tab" onclick="switchTab('techall',this)" role="tab">View All 3</button>
+    </div>
+
+    <!-- Tab: API Documentation -->
+    <div class="tech-pane active stagger-grid" id="pane-api">
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/preview','API Documentation Sample','https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/edit?usp=sharing')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=700&q=80&fit=crop" alt="API documentation" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview">
+            <div class="tdp-bar" style="background:#6366F1"></div>
+            <div class="tdp-line tdp-l1"></div>
+            <div class="tdp-line tdp-l3"></div>
+            <div class="tdp-line tdp-l2"></div>
+          </div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta">
+            <span class="tech-card-type tct-indigo">API Documentation</span>
+            <span style="font-size:11px;color:var(--page-muted);">Technical Writing</span>
+          </div>
+          <div class="tech-card-title">API Reference &amp; Developer Documentation</div>
+          <div class="tech-card-desc">A structured API documentation sample covering endpoint references, request/response formats, authentication flows, and developer-focused usage examples — written for clarity and technical precision.</div>
+          <div class="tech-skill-tags">
+            <span class="tst">API Reference</span>
+            <span class="tst">Endpoint Docs</span>
+            <span class="tst amber">Developer UX</span>
+            <span class="tst">Auth Flows</span>
+          </div>
+          <div class="tech-card-actions">
+            <span class="btn-preview" onclick="openModal('https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/preview','API Documentation Sample','https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/edit?usp=sharing')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2"/><path d="M4 6h4M8 4l2 2-2 2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Preview here
+            </span>
+            <a class="btn-open" href="https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/edit?usp=sharing" target="_blank">Open in Docs ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: CRM Guide -->
+    <div class="tech-pane stagger-grid" id="pane-crm">
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/preview','CRM User Guide','https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/edit?usp=sharing')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80&fit=crop" alt="CRM documentation" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview">
+            <div class="tdp-bar" style="background:var(--amber)"></div>
+            <div class="tdp-line tdp-l2"></div>
+            <div class="tdp-line tdp-l1"></div>
+            <div class="tdp-line tdp-l3"></div>
+          </div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta">
+            <span class="tech-card-type tct-amber">CRM Documentation</span>
+            <span style="font-size:11px;color:var(--page-muted);">Technical Writing</span>
+          </div>
+          <div class="tech-card-title">CRM User Guide &amp; Workflow Documentation</div>
+          <div class="tech-card-desc">A comprehensive CRM user guide covering onboarding flows, feature walkthroughs, pipeline management, and best practices — written for non-technical end users and team leads alike.</div>
+          <div class="tech-skill-tags">
+            <span class="tst amber">User Guides</span>
+            <span class="tst amber">Workflow Docs</span>
+            <span class="tst">Onboarding</span>
+            <span class="tst">Process Docs</span>
+          </div>
+          <div class="tech-card-actions">
+            <span class="btn-preview amber" onclick="openModal('https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/preview','CRM User Guide','https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/edit?usp=sharing')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2"/><path d="M4 6h4M8 4l2 2-2 2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Preview here
+            </span>
+            <a class="btn-open" href="https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/edit?usp=sharing" target="_blank">Open in Docs ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: Knowledge Base -->
+    <div class="tech-pane stagger-grid" id="pane-kb">
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/preview','Knowledge Base Article','https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/edit?usp=sharing')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80&fit=crop" alt="Knowledge base article" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview">
+            <div class="tdp-bar" style="background:var(--emerald)"></div>
+            <div class="tdp-line tdp-l3"></div>
+            <div class="tdp-line tdp-l1"></div>
+            <div class="tdp-line tdp-l2"></div>
+          </div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta">
+            <span class="tech-card-type" style="background:rgba(16,185,129,0.12);color:#34D399;border:1px solid rgba(16,185,129,0.3);">Knowledge Base</span>
+            <span style="font-size:11px;color:var(--page-muted);">Technical Writing</span>
+          </div>
+          <div class="tech-card-title">Knowledge Base Article &amp; Help Center Content</div>
+          <div class="tech-card-desc">A knowledge base article structured for self-service support — clear headings, step-by-step instructions, FAQs, and scannable formatting designed for fast comprehension and low support ticket volume.</div>
+          <div class="tech-skill-tags">
+            <span class="tst" style="background:rgba(16,185,129,0.1);color:#34D399;border-color:rgba(16,185,129,0.25);">Knowledge Base</span>
+            <span class="tst" style="background:rgba(16,185,129,0.1);color:#34D399;border-color:rgba(16,185,129,0.25);">Help Articles</span>
+            <span class="tst">Self-Service UX</span>
+            <span class="tst">FAQ Structure</span>
+          </div>
+          <div class="tech-card-actions">
+            <span class="btn-preview" style="background:var(--emerald);border-color:var(--emerald);" onclick="openModal('https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/preview','Knowledge Base Article','https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/edit?usp=sharing')">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.2"/><path d="M4 6h4M8 4l2 2-2 2" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Preview here
+            </span>
+            <a class="btn-open" href="https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/edit?usp=sharing" target="_blank">Open in Docs ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: View All 3 Technical -->
+    <div class="tech-pane stagger-grid" id="pane-techall">
+      <!-- API -->
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/preview','API Documentation Sample','https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/edit?usp=sharing')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=700&q=80&fit=crop" alt="API docs" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview"><div class="tdp-bar" style="background:#6366F1"></div><div class="tdp-line tdp-l1"></div><div class="tdp-line tdp-l3"></div><div class="tdp-line tdp-l2"></div></div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta"><span class="tech-card-type tct-indigo">API Documentation</span></div>
+          <div class="tech-card-title">API Reference &amp; Developer Docs</div>
+          <div class="tech-card-desc">Endpoint references, auth flows, request/response formats — written for developers.</div>
+          <div class="tech-card-actions">
+            <span class="btn-preview" onclick="openModal('https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/preview','API Documentation Sample','https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/edit?usp=sharing')">Preview here</span>
+            <a class="btn-open" href="https://docs.google.com/document/d/16YQy5kwCSNZQWUwKRc6cVPEARN_qsacp1z4ECb15EkE/edit?usp=sharing" target="_blank">Open ↗</a>
+          </div>
+        </div>
+      </div>
+      <!-- CRM -->
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/preview','CRM User Guide','https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/edit?usp=sharing')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=700&q=80&fit=crop" alt="CRM guide" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview"><div class="tdp-bar" style="background:var(--amber)"></div><div class="tdp-line tdp-l2"></div><div class="tdp-line tdp-l1"></div><div class="tdp-line tdp-l3"></div></div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta"><span class="tech-card-type tct-amber">CRM Documentation</span></div>
+          <div class="tech-card-title">CRM User Guide &amp; Workflow Docs</div>
+          <div class="tech-card-desc">Onboarding flows, pipeline walkthroughs, and best practices for team leads and end users.</div>
+          <div class="tech-card-actions">
+            <span class="btn-preview amber" onclick="openModal('https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/preview','CRM User Guide','https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/edit?usp=sharing')">Preview here</span>
+            <a class="btn-open" href="https://docs.google.com/document/d/1g90p-U3RtDX7RjGCHi6xOv-9zNYXnAymSCgi2QvqCLA/edit?usp=sharing" target="_blank">Open ↗</a>
+          </div>
+        </div>
+      </div>
+      <!-- KB -->
+      <div class="tech-card">
+        <div class="tech-card-thumb" onclick="openModal('https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/preview','Knowledge Base Article','https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/edit?usp=sharing')" style="cursor:pointer;">
+          <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=700&q=80&fit=crop" alt="Knowledge base" loading="lazy">
+          <div class="tech-card-thumb-overlay"></div>
+          <div class="tech-doc-preview"><div class="tdp-bar" style="background:var(--emerald)"></div><div class="tdp-line tdp-l3"></div><div class="tdp-line tdp-l1"></div><div class="tdp-line tdp-l2"></div></div>
+        </div>
+        <div class="tech-card-body">
+          <div class="tech-card-meta"><span class="tech-card-type" style="background:rgba(16,185,129,0.12);color:#34D399;border:1px solid rgba(16,185,129,0.3);">Knowledge Base</span></div>
+          <div class="tech-card-title">Knowledge Base &amp; Help Center Article</div>
+          <div class="tech-card-desc">Self-service help content with clear steps, FAQs, and scannable structure for fast comprehension.</div>
+          <div class="tech-card-actions">
+            <span class="btn-preview" style="background:var(--emerald);border-color:var(--emerald);" onclick="openModal('https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/preview','Knowledge Base Article','https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/edit?usp=sharing')">Preview here</span>
+            <a class="btn-open" href="https://docs.google.com/document/d/1Hbtj46s0vcZcOPB2KXSIDhom9YPgJhSZoEOFX14ZUYM/edit?usp=sharing" target="_blank">Open ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Access note -->
+    <div class="access-note anim-up">
+      <span style="font-size:16px;flex-shrink:0;">💡</span>
+      <p><strong>Can't see the preview?</strong> Click <strong>"Open in Docs ↗"</strong> to view directly — all documents are publicly accessible. No Google account required.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PORTFOLIO — DYNAMIC THEMES ═══ -->
+<section class="portfolio-section" id="portfolio" data-scroll-theme="midnight">
+  <div class="portfolio-inner">
+    <div class="anim-up">
+      <div class="sec-eyebrow">Portfolio &amp; case studies</div>
+      <h2>Selected work with real results</h2>
+      <p class="sec-desc">Live projects with documented strategy — problem, approach, and measurable outcomes that prove ROI.</p>
+    </div>
+
+    <!-- Dynamic theme switcher -->
+    <div class="theme-switcher anim-up">
+      <span class="theme-switcher-label">View theme:</span>
+      <button class="theme-btn tb-purple active" onclick="switchPortfolioTheme('default',this)">
+        <span class="tb-dot" style="background:var(--indigo)"></span> Default
+      </button>
+      <button class="theme-btn tb-teal" onclick="switchPortfolioTheme('teal',this)">
+        <span class="tb-dot" style="background:var(--cyan)"></span> Ocean
+      </button>
+      <button class="theme-btn tb-gold" onclick="switchPortfolioTheme('amber',this)">
+        <span class="tb-dot" style="background:var(--amber)"></span> Amber
+      </button>
+    </div>
+
+    <div class="port-grid stagger-grid" id="portGrid">
+      <!-- Project 1 -->
+      <div class="port-card">
+        <div class="port-thumb">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80&fit=crop" alt="Sump pump Nashville" loading="lazy">
+          <div class="port-thumb-overlay"></div>
+          <div class="port-thumb-top">
+            <div class="port-live-badge"><span class="port-live-dot"></span>Live</div>
+          </div>
+          <div class="port-tag pt-indigo">SEO Landing Page</div>
+        </div>
+        <div class="port-body">
+          <span class="port-case-badge">
+            <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><circle cx="4.5" cy="4.5" r="3.5" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 3v2l1 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Case Study
+          </span>
+          <div class="port-title">Sump Pump Installation — Nashville</div>
+          <div class="port-desc">Geo-targeted landing page for a home services contractor in a saturated local search market.</div>
+          <div class="case-block">
+            <div class="case-row"><div class="case-lbl">Problem</div><div class="case-txt">Zero local visibility for high-intent searches. Generic content, weak targeting, no trust signals.</div></div>
+            <div class="case-row"><div class="case-lbl">Strategy</div><div class="case-txt">Local keyword clustering, geo intent mapping, E-E-A-T structure, conversion-led CTAs.</div></div>
+            <div class="case-row"><div class="case-lbl">Outcome</div><div><span class="case-win">↑ Estimated top-5 local rankings · Lower bounce rate · More lead form submissions</span></div></div>
+          </div>
+          <div class="port-footer">
+            <a class="port-link pl-indigo" href="https://absoluterankersmail.com/webdesigns/homecopermanentfoundationrepair/sump-pump-installation-nashville/" target="_blank">View live page ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="port-card">
+        <div class="port-thumb">
+          <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=700&q=80&fit=crop" alt="Foundation repair website" loading="lazy">
+          <div class="port-thumb-overlay"></div>
+          <div class="port-thumb-top">
+            <div class="port-live-badge"><span class="port-live-dot"></span>Live</div>
+          </div>
+          <div class="port-tag pt-cyan">Website Content</div>
+        </div>
+        <div class="port-body">
+          <span class="port-case-badge">
+            <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><circle cx="4.5" cy="4.5" r="3.5" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 3v2l1 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Case Study
+          </span>
+          <div class="port-title">Homeco Foundation Repair</div>
+          <div class="port-desc">Full website content for a foundation repair company targeting homeowners across multiple service areas.</div>
+          <div class="case-block">
+            <div class="case-row"><div class="case-lbl">Problem</div><div class="case-txt">Thin, unoptimized content. No topical authority. High bounce rate across all service pages.</div></div>
+            <div class="case-row"><div class="case-lbl">Strategy</div><div class="case-txt">Topical authority architecture, semantic internal linking, service-page SEO, trust-building copy site-wide.</div></div>
+            <div class="case-row"><div class="case-lbl">Outcome</div><div><span class="case-win">↑ Stronger topical cluster · Improved crawlability · Higher intent-to-lead conversion</span></div></div>
+          </div>
+          <div class="port-footer">
+            <a class="port-link pl-cyan" href="https://absoluterankersmail.com/webdesigns/homecopermanentfoundationrepair/" target="_blank">View live site ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="port-card">
+        <div class="port-thumb">
+          <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=700&q=80&fit=crop" alt="Strawberry Events" loading="lazy">
+          <div class="port-thumb-overlay"></div>
+          <div class="port-thumb-top">
+            <div class="port-live-badge"><span class="port-live-dot"></span>Live</div>
+          </div>
+          <div class="port-tag pt-amber">Brand Content</div>
+        </div>
+        <div class="port-body">
+          <span class="port-case-badge">
+            <svg width="9" height="9" viewBox="0 0 9 9" fill="none"><circle cx="4.5" cy="4.5" r="3.5" stroke="currentColor" stroke-width="1.1"/><path d="M4.5 3v2l1 1" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+            Case Study
+          </span>
+          <div class="port-title">Strawberry Events</div>
+          <div class="port-desc">Complete brand voice and website content for a premium events company targeting corporate and social clients.</div>
+          <div class="case-block">
+            <div class="case-row"><div class="case-lbl">Problem</div><div class="case-txt">No defined brand voice. Pages lacked SEO structure and failed to communicate value to premium audiences.</div></div>
+            <div class="case-row"><div class="case-lbl">Strategy</div><div class="case-txt">Brand voice development, audience-aligned tone, keyword-rich service pages, persuasive homepage narrative.</div></div>
+            <div class="case-row"><div class="case-lbl">Outcome</div><div><span class="case-win">↑ Cohesive brand across all pages · Search visibility + high-trust audience conversion</span></div></div>
+          </div>
+          <div class="port-footer">
+            <a class="port-link pl-amber" href="https://absoluterankersmail.com/webdesigns/strawberryevents/" target="_blank">View live site ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4 (landing page) -->
+      <div class="port-card">
+        <div class="port-thumb">
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80&fit=crop" alt="Foundation installation Columbia" loading="lazy">
+          <div class="port-thumb-overlay"></div>
+          <div class="port-thumb-top">
+            <div class="port-live-badge"><span class="port-live-dot"></span>Live</div>
+          </div>
+          <div class="port-tag pt-indigo">SEO Landing Page</div>
+        </div>
+        <div class="port-body">
+          <div class="port-title">Foundation Installation — Columbia</div>
+          <div class="port-desc">Location-specific landing page built around buyer intent — optimized for local rankings and high-quality lead generation, with a clear conversion path throughout.</div>
+          <div class="port-footer">
+            <a class="port-link pl-indigo" href="https://absoluterankersmail.com/webdesigns/homecopermanentfoundationrepair/foundation-installation-columbia/" target="_blank">View live page ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY CHOOSE ═══ -->
+<section class="sec">
+  <div class="sec-inner">
+    <div class="anim-up">
+      <div class="sec-eyebrow">Why choose me</div>
+      <h2>What sets this work apart</h2>
+    </div>
+    <!-- Featured statement card -->
+    <div class="why-feature anim-scale">
+      <h3>I bridge SEO and conversion psychology — deliberately.</h3>
+      <p>Not every SEO writer understands conversion. Not every copywriter understands search. Most pick one. I've spent years mastering the intersection — where content earns rankings and then turns those rankings into revenue.</p>
+    </div>
+    <div class="why-grid stagger-grid">
+      <div class="why-card">
+        <div class="why-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L15 8.5H22L16.5 12.5L19 19L12 15L5 19L7.5 12.5L2 8.5H9L12 2Z" stroke="#818CF8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Strategy-first SEO</h3>
+        <p>Content built on real competitor research and intent data — never guesswork or keyword stuffing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M22 12C22 17.52 17.52 22 12 22S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z" stroke="#818CF8" stroke-width="1.5"/><path d="M8 12l3 3 5-5" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Rankings + conversions</h3>
+        <p>Traffic is vanity. Every piece is engineered to both rank and convert the visitors it attracts.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#818CF8" stroke-width="1.5"/><path d="M7 8h10M7 12h7M7 16h5" stroke="#818CF8" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3>Structure that performs</h3>
+        <p>Formatting that reduces bounce rate, improves dwell time, and guides users naturally toward decisions.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 20H7a2 2 0 01-2-2V6a2 2 0 012-2h7l5 5v9a2 2 0 01-2 2z" stroke="#818CF8" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 4v5h5" stroke="#818CF8" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Tone adaptability</h3>
+        <p>From premium events brands to local contractors — voice, angle, and structure matched to every audience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section fade-in" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-inner anim-up">
+    <div class="cta-eyebrow">Let's work together</div>
+    <h2>Ready to create content that <em>performs?</em></h2>
+    <p>If you need a senior SEO writer who understands both search strategy and conversion psychology, let's talk. I'll help you build content that ranks, engages, and drives real business results.</p>
+    <div class="cta-btns">
+      <a href="mailto:usmanghani2004611@gmail.com" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="2.5" width="12" height="9" rx="1.2" stroke="white" stroke-width="1.1"/><path d="M1 4.5l6 4.5 6-4.5" stroke="white" stroke-width="1.1"/></svg>
+        Let's grow your traffic
+      </a>
+      <a href="https://www.linkedin.com/in/usman-ghani-/" target="_blank" class="btn-ghost">Connect on LinkedIn</a>
+    </div>
+    <div class="cta-contacts">
+      <a href="mailto:usmanghani2004611@gmail.com">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="2" width="11" height="9" rx="1.1" stroke="currentColor" stroke-width="1.1"/><path d="M1 4l5.5 4L12 4" stroke="currentColor" stroke-width="1.1"/></svg>
+        usmanghani2004611@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/usman-ghani-/" target="_blank">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><rect x="1" y="1" width="11" height="11" rx="1.4" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 5v4M3.5 3.3v.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><path d="M6 9V7a1.5 1.5 0 013 0v2M6 5v4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+        linkedin.com/in/usman-ghani-
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div>
+    <div class="footer-brand">Usman<span>Ghani</span></div>
+    <div class="footer-tagline">Senior SEO Content Writer &amp; Conversion Copywriter — creating content that ranks, engages, and converts.</div>
+  </div>
+  <div>
+    <div class="footer-col-title">Navigation</div>
+    <ul class="footer-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#writing">Writing Samples</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-col-title">Contact</div>
+    <ul class="footer-links">
+      <li><a href="mailto:usmanghani2004611@gmail.com">Email me</a></li>
+      <li><a href="https://www.linkedin.com/in/usman-ghani-/" target="_blank">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+<div class="footer-bottom">
+  <span>© 2025 Usman Ghani — Senior SEO Content Writer</span>
+  <span style="color:#1E2D3E;">Content that ranks · Converts · Builds authority</span>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════
+   TYPEWRITER
+═══════════════════════════════════════════ */
+const phrases = [
+  'Strategy-first. Results-driven.',
+  'SEO that earns rankings.',
+  'Copy that drives conversions.',
+  'Content that builds authority.'
+];
+let pIdx=0, cIdx=0, deleting=false;
+const el = document.getElementById('typewriterText');
+function type(){
+  const phrase=phrases[pIdx];
+  if(!deleting){
+    el.textContent=phrase.slice(0,cIdx+1);
+    cIdx++;
+    if(cIdx===phrase.length){ setTimeout(()=>{deleting=true;type();},2200); return; }
+    setTimeout(type, 55);
+  } else {
+    el.textContent=phrase.slice(0,cIdx-1);
+    cIdx--;
+    if(cIdx===0){ deleting=false; pIdx=(pIdx+1)%phrases.length; setTimeout(type,400); return; }
+    setTimeout(type, 28);
+  }
+}
+setTimeout(type,1400);
+
+/* ═══════════════════════════════════════════
+   HERO BAR FILLS
+═══════════════════════════════════════════ */
+setTimeout(()=>{
+  document.querySelectorAll('.hc-bar-fill').forEach(b=>{
+    b.style.width = b.style.getPropertyValue('--target') || b.getAttribute('style').match(/--target:(\d+%)/)?.[1] || '80%';
+  });
+  // Manually set widths
+  const fills = document.querySelectorAll('.hc-bar-fill');
+  if(fills[0]) fills[0].style.width='82%';
+  if(fills[1]) fills[1].style.width='91%';
+  if(fills[2]) fills[2].style.width='100%';
+}, 1600);
+
+/* ═══════════════════════════════════════════
+   SCROLL PROGRESS
+═══════════════════════════════════════════ */
+const scrollBar = document.getElementById('scroll-bar');
+function onScroll(){
+  const pct = (window.scrollY/(document.body.scrollHeight-window.innerHeight))*100;
+  scrollBar.style.width = pct+'%';
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY>30);
+  updateActiveNav();
+  updateScrollTheme();
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+
+/* ═══════════════════════════════════════════
+   ACTIVE NAV LINKS
+═══════════════════════════════════════════ */
+function updateActiveNav(){
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const links = document.querySelectorAll('.nav-links a');
+  let current='';
+  sections.forEach(s=>{
+    if(window.scrollY >= s.offsetTop - 100) current=s.id;
+  });
+  links.forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+current) a.classList.add('active');
+  });
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL-BASED THEME TRANSITIONS
+═══════════════════════════════════════════ */
+const themeMap = {
+  'philosophy':  'indigo',
+  'results':     'teal',
+  'writing':     'amber',
+  'portfolio':   'midnight',
+  'contact':     'midnight',
+};
+function updateScrollTheme(){
+  const secs = document.querySelectorAll('[data-scroll-theme]');
+  let currentTheme = 'midnight';
+  secs.forEach(s=>{
+    const top=s.getBoundingClientRect().top;
+    if(top < window.innerHeight*0.5) currentTheme=s.getAttribute('data-scroll-theme');
+  });
+  if(document.body.getAttribute('data-theme')!==currentTheme){
+    document.body.setAttribute('data-theme', currentTheme);
+    // Update nav logo accent
+    const pId = document.querySelector('.portfolio-section')?.id;
+    updatePortfolioThemeColors();
+  }
+}
+
+/* ═══════════════════════════════════════════
+   INTERSECTION OBSERVER — ANIMATIONS
+═══════════════════════════════════════════ */
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    // Trigger counters
+    if(e.target.id==='statsGrid') startCounters();
+    // Trigger impact bars
+    if(e.target.classList.contains('impact-rows')) startImpactBars();
+    // Trigger ring progress
+    if(e.target.classList.contains('stat-card')) animateRing(e.target);
+    obs.unobserve(e.target);
+  });
+},{threshold:0.1});
+document.querySelectorAll('.anim-up,.anim-left,.anim-right,.anim-scale,.anim-blur,.stagger-grid,.stat-card,.impact-rows').forEach(el=>obs.observe(el));
+
+/* ═══════════════════════════════════════════
+   ANIMATED COUNTERS
+═══════════════════════════════════════════ */
+let countersStarted=false;
+function startCounters(){
+  if(countersStarted) return; countersStarted=true;
+  document.querySelectorAll('[data-target]').forEach(el=>{
+    const target=+el.getAttribute('data-target');
+    const suffix=el.getAttribute('data-suffix')||'';
+    const prefix=el.getAttribute('data-prefix')||'';
+    const dur=1800, start=performance.now();
+    function step(now){
+      const p=Math.min((now-start)/dur,1);
+      const ease=1-Math.pow(1-p,3);
+      const val=Math.round(ease*target);
+      el.textContent=prefix+val+suffix;
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+  // Also animate rings
+  document.querySelectorAll('.stat-ring-progress').forEach(svg=>{
+    const pct=+svg.getAttribute('data-progress')||80;
+    const circle=svg.querySelector('circle');
+    const circ=2*Math.PI*34;
+    const offset=circ*(1-pct/100);
+    setTimeout(()=>{ circle.style.strokeDashoffset=offset; },200);
+  });
+}
+
+/* ═══════════════════════════════════════════
+   IMPACT BARS
+═══════════════════════════════════════════ */
+let impactStarted=false;
+function startImpactBars(){
+  if(impactStarted) return; impactStarted=true;
+  document.querySelectorAll('.impact-bar').forEach(b=>{
+    const w=b.getAttribute('data-width')+'%';
+    setTimeout(()=>{ b.style.width=w; }, 300);
+  });
+}
+
+function animateRing(card){}
+
+/* cursor removed */
+
+/* ═══════════════════════════════════════════
+   SMOOTH SCROLL
+═══════════════════════════════════════════ */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const t=document.querySelector(this.getAttribute('href'));
+    if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+/* ═══════════════════════════════════════════
+   TECH TAB SWITCHER — handles both groups
+═══════════════════════════════════════════ */
+function switchTab(id, btn){
+  // Determine which group this tab belongs to
+  const seoGroup   = ['seo','conversion','seoboth'];
+  const techGroup  = ['api','crm','kb','techall'];
+
+  let groupTabs, groupPanes;
+  if(seoGroup.includes(id)){
+    groupPanes = ['pane-seo','pane-conversion','pane-seoboth'];
+    // Find sibling tab buttons in the same tablist
+    groupTabs = btn.closest('[role="tablist"]').querySelectorAll('.tech-tab');
+  } else {
+    groupPanes = ['pane-api','pane-crm','pane-kb','pane-techall'];
+    groupTabs = btn.closest('[role="tablist"]').querySelectorAll('.tech-tab');
+  }
+
+  // Deactivate all panes in this group
+  groupPanes.forEach(p=>{
+    const el=document.getElementById(p);
+    if(el) el.classList.remove('active');
+  });
+  // Deactivate tab buttons in this tablist
+  groupTabs.forEach(b=>b.classList.remove('active'));
+
+  // Activate selected
+  const pane=document.getElementById('pane-'+id);
+  if(pane){
+    pane.classList.add('active');
+    // Re-trigger stagger animation
+    pane.classList.remove('in');
+    requestAnimationFrame(()=>{ pane.classList.add('in'); });
+  }
+  btn.classList.add('active');
+}
+
+/* ═══════════════════════════════════════════
+   PORTFOLIO DYNAMIC THEME
+═══════════════════════════════════════════ */
+let currentPortTheme = 'default';
+const portThemes = {
+  default: {
+    bg:'#080B14', card:'#161D2E', border:'rgba(99,102,241,0.15)',
+    tag1:'pt-indigo',tag2:'pt-cyan',tag3:'pt-amber',
+  },
+  teal: {
+    bg:'#061A1A', card:'#0F3535', border:'rgba(6,182,212,0.2)',
+    tag1:'pt-cyan',tag2:'pt-indigo',tag3:'pt-amber',
+  },
+  amber: {
+    bg:'#110E00', card:'#231D00', border:'rgba(245,158,11,0.2)',
+    tag1:'pt-amber',tag2:'pt-indigo',tag3:'pt-cyan',
+  }
+};
+
+function switchPortfolioTheme(theme, btn){
+  currentPortTheme=theme;
+  const cfg=portThemes[theme];
+  const section=document.getElementById('portfolio');
+  section.style.background=cfg.bg;
+  document.getElementById('portGrid').style.setProperty('--card-bg',cfg.card);
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  // Animate cards
+  document.querySelectorAll('.port-card').forEach((c,i)=>{
+    c.style.transitionDelay=(i*0.06)+'s';
+    c.style.background=cfg.card;
+    c.style.borderColor=cfg.border;
+    setTimeout(()=>{ c.style.transitionDelay='0s'; }, 600);
+  });
+}
+function updatePortfolioThemeColors(){ /* reserved */ }
+
+/* ═══════════════════════════════════════════
+   DOC MODAL
+═══════════════════════════════════════════ */
+function openModal(previewUrl, title, editUrl){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalLink').href=editUrl;
+  document.getElementById('modalLoading').style.display='flex';
+  document.getElementById('modalFrame').src=previewUrl;
+  document.getElementById('docModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('docModal').classList.remove('open');
+  document.body.style.overflow='';
+  setTimeout(()=>{ document.getElementById('modalFrame').src=''; },350);
+}
+document.getElementById('docModal').addEventListener('click',function(e){ if(e.target===this) closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+
+/* ═══════════════════════════════════════════
+   3D CARD TILT (portfolio cards)
+═══════════════════════════════════════════ */
+document.querySelectorAll('.port-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-0.5;
+    const y=(e.clientY-r.top)/r.height-0.5;
+    card.style.transform=`translateY(-6px) rotateY(${x*8}deg) rotateX(${-y*6}deg)`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.transform='translateY(0) rotateX(0) rotateY(0)';
+  });
+});
+
+/* ═══════════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════════ */
+document.getElementById('menuBtn').addEventListener('click',()=>{
+  const nav=document.getElementById('navLinks');
+  const open=nav.style.display==='flex';
+  nav.style.cssText=open?'':`
+    display:flex;flex-direction:column;gap:1rem;
+    position:fixed;top:64px;left:0;right:0;
+    background:rgba(8,11,20,0.98);backdrop-filter:blur(20px);
+    padding:2rem;border-bottom:1px solid rgba(255,255,255,0.07);
+    z-index:499;
+  `;
+});
+</script>
+</body>
+</html>
